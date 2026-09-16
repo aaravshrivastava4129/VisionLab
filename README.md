@@ -23,25 +23,11 @@ The current version features real-time camera processing with multiple vision mo
 
 # Installation
 
-<p style="font-size: 20px; font-weight: bolder;">Method-1</p>
-
-STEP 1: Install .zip file from <a href="https://github.com/aaravshrivastava4129/VisonLab/releases/">Releases</a>.
-
-STEP 2: Extract it.
-
-STEP 3: Go to VisionLab -> dist -> main
-
-STEP 4: Double-click main.exe
-
-> **Note:** The application may take a few minutes to launch. Please be patient while it starts.
-
-<p style="font-size: 20px; font-weight: bolder;">Method-2</p>
-
 STEP 1: Clone the repository
 
 ```bash
 
-git clone https://github.com/aaravshrivastava4129/VisonLab.git
+git clone https://github.com/aaravshrivastava4129/VisionLab.git
 
 ```
 
@@ -49,7 +35,7 @@ STEP 2: Go to the project folder
 
 ```bash
 
-cd VisonLab
+cd VisionLab
 
 ```
 
@@ -76,6 +62,8 @@ python main.py
 # How To Use
 
 Click **START SYSTEM** button to start camera.
+
+_*It may take a while to start camera._
 
 Change vision modes from side pannel.
 
