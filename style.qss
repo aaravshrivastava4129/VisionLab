@@ -1,41 +1,51 @@
 QMainWindow {
-    background-color: #0D1117;
+    background-color: transparent; /* #062644 */
 }
 
 QFrame#frame_holder {
-    border: 2px solid #26313D;
-    border-radius: 12px;
+    border: 2px solid #fbf9f3;
+    background-color: transparent;  /* #062644 */
+    border-radius: 8px;
     margin: 18px 0px 18px 0px;
 }
 
-QWidget#side_panel {
-    background-color: #000;
+QWidget#sidePanel {
+    background-color: transparent;  /* #062644 */
+    margin-top: 18px;
+    margin-bottom: 18px;
+    margin-left: 5px;
+    border: 2px solid #fbf9f3;
+    border-radius: 8px;
 }
 
 QLabel#cameraLabel {
-    color: #FF3366;
+    color: #ffffff;
     font-size: 25px;
     font-weight: bold;
+    margin-bottom: 0px;
+    padding: 0px;
+    font-family: "Aileron";
 }
 
 QLabel#headingLabel {
     color: #ffffff;
     font-size: 40px;
+    font-family: "Goldman";
     font-weight: bold;
     margin-bottom: 0px;
     padding: 0px;
 }
 
 QLabel#compVisionLabel {
-    color: #8B949E;
+    color: #fbf9f3; 
     font-size: 15px;
     font-weight: bold;
     margin-top: -5px;
 }
 
 QWidget#systemInfo_panel {
-    background-color: #161D26;
-    border: 2px solid #26313D;
+    background-color: #031f38e1;  /* #031f38 */
+    border: 2px solid #fbf9f3;
     border-radius: 12px;
 }
 
@@ -46,22 +56,22 @@ QLabel#systemOnlineOfflineLabel {
 }
 
 QLabel#systemInfoPannelSubInfo{
-    color: #8B949E;
+    color: #fbf9f3;
     font-size: 15px;
 }
 
 QWidget#visionMode_panel {
-    background-color: #161D26;
-    border: 2px solid #26313D;
-    border-radius: 12px;
+    background-color: #031f38e1;
+    border: 2px solid #fbf9f3;
+    border-radius: 8px;
 }
 
 QComboBox#modeBox {
-    background-color: #161D26;
-    color: white;
+    background-color: transparent;  /* #031f38 */
+    color: #ffffff;
     font-size: 16px;
     width: 60px;
-    border: 2px solid #00CFE8;
+    border: 2px solid #fbf9f3;
     border-radius: 5px;
     padding-left: 10px;
 }
@@ -72,60 +82,67 @@ QComboBox#modeBox:down-arrow {
 
 QComboBox#modeBox QAbstractItemView {
     color: #ffffff;
-    background-color: #0D1117;
-    border: 2px solid #26313D;
+    background-color: #031f38;
+    border: 2px solid #fbf9f3;
     border-radius: 5px;
 }
 
 QComboBox#modeBox QAbstractItemView::item:selected {
     color: #ffffff;
-    background-color: #161D26;
+    background-color: #062644;
     border: none;
     outline: 0px;
-    modeBox.view().setFocusPolicy(Qt.NoFocus)
 }
 
 QComboBox#modeBox QAbstractItemView::item:hover {
     color: #ffffff;
-    background-color: #0f141c;
+    background-color: #062644;
     border: none;
 }
 
 QWidget#information_panel {
-    background-color: #161D26;
-    border: 2px solid #26313D;
-    border-radius: 12px;
+    background-color: #031f38e1;
+    border: 2px solid #fbf9f3;
+    border-radius: 8px;
 }
 
 QPushButton#startBtn {
-    background-color: green;
-    color: #ffffff;
-    font-size: 25px;
+    background-color: #ffffff;
+    color: #062644;
+    font-size: 15px;
     font-weight: bold;
     width: 100px;
     height: 40px;
     margin: 0px;
-    
+    border: 2px solid #062644; 
+    border-radius: 8px;
+    font-family: "Aileron";
 }
 
 QPushButton#stopBtn {
-    background-color: red;
+    background-color: transparent; /* #062644 */
     color: #ffffff;
-    font-size: 25px;
+    font-size: 15px;
     font-weight: bold;
     width: 100px;
     height: 40px;
     margin: 0px;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    font-family: "Aileron";
 }
 
 QPushButton#startBtn:hover {
-    background-color: #015701;
+    background-color: transparent; /* #062644 */
+    color : #ffffff;
+    border-color: #ffffff;
 }
 
 QPushButton#stopBtn:hover {
-    background-color: #820303;
+    background-color: #ffffff;
+    color: #062644;
 }
 
 QWidget#bottomBar_panel {
-    border-top: 4px solid #26313D;
+    border-top: 4px solid #fbf9f3;
 }

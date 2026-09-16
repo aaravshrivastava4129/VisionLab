@@ -1,9 +1,20 @@
 import sys
 import cv2
 import time
+import subprocess
+import os
 
-from PySide6.QtCore import QTimer, Qt
-from PySide6.QtGui import QImage, QPixmap, QPainter, QPainterPath, QIcon
+with open("visionlab_status.txt", "w") as file:
+    file.write("starting")
+
+BACKGROUND = "assets/main-bg.png"
+
+subprocess.Popen([sys.executable, "splash.py"])
+
+from ultralytics import YOLO
+
+from PySide6.QtCore import QTimer, Qt, QFileSystemWatcher
+from PySide6.QtGui import QImage, QPixmap, QPainter, QPainterPath, QIcon, QFontDatabase
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -20,8 +31,13 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        font_id = QFontDatabase.addApplicationFont("assets/fonts/Aileron-Regular.otf")
+        font_id = QFontDatabase.addApplicationFont("assets/fonts/Goldman-Regular.ttf")
+
         self.prev_time = time.time()
         self.smoothed_fps = 0.0
+
+        self.model = YOLO("yolo26n.pt")
 
         self.camera = cv2.VideoCapture(0) #Change to 1 to use external camera
         self.timer = QTimer()
@@ -30,13 +46,21 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("VisionLab")
         self.resize(1920, 1040)
 
+        self.background = QLabel(self)
+        self.background.setGeometry(self.rect())
+        pixmap = QPixmap(BACKGROUND)
+        self.background.setPixmap(pixmap)
+        self.background.setScaledContents(True)
+        self.background.lower()
+
         self.setWindowIcon(QIcon("assets/logo.png"))
 
-        self.cameraLabel = QLabel("Camera is off")
+        self.cameraLabel = QLabel("CAMERA IS OFF")
         self.cameraLabel.setObjectName("cameraLabel")
         self.cameraLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.cameraLabel.setContentsMargins(0, 0, 0, 0)
         self.cameraLabel.setScaledContents(False)
+
 
         self.frame_holder = QFrame()
         self.frame_holder.setObjectName("frame_holder")
@@ -46,7 +70,7 @@ class MainWindow(QMainWindow):
         self.headingLabel.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         self.headingLabel.setObjectName("headingLabel")
 
-        self.compVisionLabel = QLabel("Computer Vision")
+        self.compVisionLabel = QLabel("WHERE VISION MEETS INTELLIGENCE")
         self.compVisionLabel.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         self.compVisionLabel.setObjectName("compVisionLabel")
 
@@ -54,7 +78,7 @@ class MainWindow(QMainWindow):
         self.systemInfo_panel.setObjectName("systemInfo_panel")
         self.systemInfo_panel.setFixedWidth(350)
         self.systemInfoPanelHeading = QLabel("SYSTEM INFO")
-        self.systemInfoPanelHeading.setStyleSheet("color: #ffffff; font-weight: bold; font-size: 20px;")
+        self.systemInfoPanelHeading.setStyleSheet("color: #ffffff; font-weight: bold; font-size: 20px; font-family: 'Aileron';")
 
         self.systemOnlineOfflineLabel = QLabel("\u2b24 System Offline")
         self.systemOnlineOfflineLabel.setAlignment(Qt.AlignmentFlag.AlignLeft)
@@ -77,7 +101,7 @@ class MainWindow(QMainWindow):
         self.visionMode_panel.setFixedWidth(350)
 
         self.visionModePanelHeading = QLabel("VISION MODE")
-        self.visionModePanelHeading.setStyleSheet("color: #ffffff; font-weight: bold; font-size: 20px;")
+        self.visionModePanelHeading.setStyleSheet("color: #ffffff; font-weight: bold; font-size: 20px; font-family: 'Aileron';")
         
         self.modeBox = QComboBox()
         self.modeBox.setObjectName("modeBox")
@@ -90,13 +114,13 @@ class MainWindow(QMainWindow):
         self.information_panel.setFixedWidth(350)
         
         self.informationPanelHeading = QLabel("INFORMATION")
-        self.informationPanelHeading.setStyleSheet("color: #ffffff; font-weight: bold; font-size: 20px;")
+        self.informationPanelHeading.setStyleSheet("color: #ffffff; font-weight: bold; font-size: 20px; font-family: 'Aileron';")
 
         self.currentModeLabel = QLabel(f'Current Mode:{" " * 43}Normal')
         self.currentModeLabel.setAlignment(Qt.AlignmentFlag.AlignLeft)
         self.currentModeLabel.setObjectName("systemInfoPannelSubInfo")
 
-        self.startBtn = QPushButton("START SYSTEM")
+        self.startBtn = QPushButton("   START SYSTEM")
         self.startBtn.setObjectName("startBtn")
         self.startBtn.clicked.connect(self.start_camera)
 
@@ -105,12 +129,12 @@ class MainWindow(QMainWindow):
         self.stopBtn.clicked.connect(self.stop_camera)
         self.stopBtn.hide()
 
-        self.visionlabversionText = QLabel("VisionLab v1.2.3")
-        self.visionlabversionText.setStyleSheet("color: #8B949E; font-size: 14px")
+        self.visionlabversionText = QLabel("VisionLab v1.3.0")
+        self.visionlabversionText.setStyleSheet("color: #fbf9f3; font-size: 14px")
         self.visionlabversionText.setAlignment(Qt.AlignmentFlag.AlignRight)
 
         self.visionlabAuthorText = QLabel(" * This project is in active development, so the screenshots & videos provided in the README may vary from the actual product.")
-        self.visionlabAuthorText.setStyleSheet("color: #8B949E; font-size: 14px")
+        self.visionlabAuthorText.setStyleSheet("color: #fbf9f3; font-size: 14px")
         self.visionlabAuthorText.setAlignment(Qt.AlignmentFlag.AlignLeft)
 
         self.side_panel = QWidget()
@@ -178,7 +202,6 @@ class MainWindow(QMainWindow):
     def start_camera(self):
 
         self.cameraLabel.setText("Camera is starting...")
-        self.cameraLabel.setStyleSheet("color: green; font-weight: bold;")
         self.systemOnlineOfflineLabel.setText("\u2b24 System is Starting")
         self.systemOnlineOfflineLabel.setStyleSheet("color: green")
         self.cameraStatusLabel.setText(f'Camera:{"&nbsp;" * 45}<span style="color: green; font-weight: bold;">STARTING...</span>')
@@ -196,7 +219,6 @@ class MainWindow(QMainWindow):
         self.timer.stop()
         self.camera.release()
         self.cameraLabel.setText("Camera is off")
-        self.cameraLabel.setStyleSheet("color: red; font-weight: bold;")
         self.systemOnlineOfflineLabel.setText("\u2b24 System Offline")
         self.systemOnlineOfflineLabel.setStyleSheet("color: red")
         self.cameraStatusLabel.setText(f'Camera:{"&nbsp;" * 55}<span style="color: red; font-weight: bold;">STOPED</span>')
@@ -215,6 +237,10 @@ class MainWindow(QMainWindow):
             return
 
         frame = cv2.flip(frame, 1)
+
+        results = self.model(frame, conf=0.40, verbose=False)
+        frame = results[0].plot()
+        
         frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         
         if mode == "Normal":
@@ -264,7 +290,7 @@ class MainWindow(QMainWindow):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
         path = QPainterPath()
-        path.addRoundedRect(0, 0, scaled_pixmap.width(), scaled_pixmap.height(), 10, 10)
+        path.addRoundedRect(0, 0, scaled_pixmap.width(), scaled_pixmap.height(), 5, 5)
         
         painter.setClipPath(path)
         painter.drawPixmap(0, 0, scaled_pixmap)
@@ -282,7 +308,13 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event):
         self.timer.stop()
         self.camera.release()
+        with open("visionlab_status.txt", "w") as file:
+            file.write("stoped")
         event.accept()
+
+    def resizeEvent(self, event):
+        self.background.setGeometry(self.rect())
+        super().resizeEvent(event)
         
 with open("style.qss", "r") as file:
     stylesheet = file.read()
@@ -292,5 +324,8 @@ app.setStyleSheet(stylesheet)
 
 window = MainWindow()
 window.showMaximized()
+
+with open("visionlab_status.txt", "w") as file:
+    file.write("started")
 
 sys.exit(app.exec())

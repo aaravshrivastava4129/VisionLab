@@ -1,6 +1,7 @@
-# <img src="assets/VisonLab - Banner.png">
-![Version](https://img.shields.io/badge/version-v1.2.3-blue)
+# <img src="assets/VisionLab - Banner.png">
+![Version](https://img.shields.io/badge/version-v1.3.0-blue)
 ![Status](https://img.shields.io/badge/status-active%20development-orange)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 VisionLab is a real-time computer vision experiment with the intention of exploring the possibility of new ways to interact with and control computer vision through a camera.
 
@@ -8,11 +9,23 @@ The current version features real-time camera processing with multiple vision mo
 
 ---
 
+# New Update (v1.3.0)
+
+- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">Object Detection</p> <p style="font-weight: bolder;"> &nbsp; Detects objects such as book, bottle, cellphone, teddy-bear, keyboard, cup, bowl etc.</p>
+
+<img src="screenshots/book-detect.png" width="30%"> <img src="screenshots/keyboard-detect.png" width="30%"> <img src="screenshots/teddy-detect.png" width="30%">
+
+- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">Splash Screen</p> <p style="font-weight: bolder;"> &nbsp; Shows splash screen on startup</p>
+
+<img src="screenshots/Splash-popup.png" width="30%">
+
+---
+
 # Installation
 
 <p style="font-size: 20px; font-weight: bolder;">Method-1</p>
 
-STEP 1: Install .zip file from <a href="https://github.com/aaravshrivastava4129/VisonLab/releases/tag/v1.2.3">Releases</a>.
+STEP 1: Install .zip file from <a href="https://github.com/aaravshrivastava4129/VisonLab/releases/">Releases</a>.
 
 STEP 2: Extract it.
 
@@ -86,7 +99,7 @@ AI was used:
 # Demo Video
 _*This project is in active development, so the videos provided in the README may vary from the actual product._
 
-<video src="https://github.com/user-attachments/assets/02eafeff-86f2-48e6-ae98-640dbd39c3d2" width="40%" controls></video>
+<video src="demo_videos/v1.3.0.mp4" width="40%" controls></video>
 
 ---
 
@@ -96,10 +109,6 @@ _*This project is in active development, so the screenshots provided in the READ
 <p style="font-size: 20px; font-weight: bolder;">Main Interface</p>
 
 <img src="screenshots/MainInterface.png" width="40%">
-
-<p style="font-size: 20px; font-weight: bolder;">Main Interface With Mode Menu</p>
-
-<img src="screenshots/MainInterfaceWithModeMenu.png" width="40%">
 
 <p style="font-size: 20px; font-weight: bolder;">Normal Vision Mode</p>
 
