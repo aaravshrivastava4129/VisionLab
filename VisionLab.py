@@ -15,16 +15,24 @@ def resource_path(relative_path):
 
 STATUS_FILE = resource_path("visionlab_status.txt")
 SPLASH_FILE = resource_path("splash.py")
+SPLASH_EXE = resource_path("splash.exe")
+
 MODEL_PATH = resource_path("yolo26n.pt")
 ICON_PATH = resource_path("assets/logo.ico")
 
 
 VERSION = "1.0"
 
+
 with open(STATUS_FILE, "w") as file:
     file.write("starting")
 
-splash = subprocess.Popen([sys.executable, SPLASH_FILE])
+
+if getattr(sys, 'frozen', False):
+    splash = subprocess.Popen([SPLASH_EXE])
+else:
+    splash = subprocess.Popen([sys.executable, SPLASH_FILE])
+
 
 import cv2
 import time
@@ -79,7 +87,6 @@ class MainWindow(QMainWindow):
 
         self.build_ui()
 
-
     def build_ui(self):
 
         central = QWidget()
@@ -101,7 +108,6 @@ class MainWindow(QMainWindow):
 
         self.compVisionLabel = QLabel("COMPUTER VISION AND IMAGE PROCESSING")
 
-
         branding.addWidget(self.headingLabel)
         branding.addWidget(self.compVisionLabel)
 
@@ -122,7 +128,6 @@ class MainWindow(QMainWindow):
 
         splitter = QSplitter(Qt.Horizontal)
         splitter.setChildrenCollapsible(False)
-
 
         self.frame_holder = QGroupBox("CAMERA VIEW")
 

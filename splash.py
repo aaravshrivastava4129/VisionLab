@@ -11,8 +11,6 @@ from PySide6.QtWidgets import (
     QProgressBar
 )
 
-
-
 if getattr(sys, 'frozen', False):
     BASE_DIR = os.path.dirname(sys.executable)
 else:
@@ -93,7 +91,7 @@ class SplashScreen(QWidget):
 
         layout.addStretch()
 
-        version = QLabel("VERSION 1.4.0")
+        version = QLabel("VERSION 1.0")
         version.setFont(QFont("Consolas", 8))
 
         version.setAlignment(Qt.AlignRight)
