@@ -1,17 +1,35 @@
 import sys
+import os
 import subprocess
 
+
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def resource_path(relative_path):
+    return os.path.join(BASE_DIR, relative_path)
+
+
+STATUS_FILE = resource_path("visionlab_status.txt")
+SPLASH_FILE = resource_path("splash.py")
+MODEL_PATH = resource_path("yolo26n.pt")
+ICON_PATH = resource_path("assets/logo.ico")
+
+
 VERSION = "1.0"
-with open("visionlab_status.txt", "w") as file:
+
+with open(STATUS_FILE, "w") as file:
     file.write("starting")
 
-splash = subprocess.Popen([sys.executable, "splash.py"])
+splash = subprocess.Popen([sys.executable, SPLASH_FILE])
 
 import cv2
 import time
 
 from ultralytics import YOLO
-MODEL_PATH = "yolo26n.pt"
 
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtGui import QImage, QPixmap, QIcon
@@ -33,37 +51,34 @@ from PySide6.QtWidgets import (
 
 CAMERA_INDEX = 0
 
+
 class MainWindow(QMainWindow):
-    
+
     def __init__(self):
-        
+
         super().__init__()
 
         self.setWindowTitle("VisionLab")
-        self.setWindowIcon(QIcon("assets/logo.ico"))
+        self.setWindowIcon(QIcon(ICON_PATH))
         self.resize(1500, 900)
         self.setMinimumSize(950, 620)
 
-        
         self.camera = None
         self.camera_active = False
 
-        
         self.prev_time = time.perf_counter()
         self.smoothed_fps = 0.0
         self.alpha = 0.1
 
-        
         self.current_pixmap = None
 
-        
         self.model = YOLO(MODEL_PATH)
 
-        
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.updateFrame)
 
         self.build_ui()
+
 
     def build_ui(self):
 
@@ -73,8 +88,6 @@ class MainWindow(QMainWindow):
         main_layout = QVBoxLayout(central)
         main_layout.setContentsMargins(12, 10, 12, 8)
         main_layout.setSpacing(8)
-
-        
 
         header = QHBoxLayout()
 
@@ -87,6 +100,7 @@ class MainWindow(QMainWindow):
         self.headingLabel.setStyleSheet("font-size: 25px; font-weight: bold;")
 
         self.compVisionLabel = QLabel("COMPUTER VISION AND IMAGE PROCESSING")
+
 
         branding.addWidget(self.headingLabel)
         branding.addWidget(self.compVisionLabel)
@@ -108,6 +122,7 @@ class MainWindow(QMainWindow):
 
         splitter = QSplitter(Qt.Horizontal)
         splitter.setChildrenCollapsible(False)
+
 
         self.frame_holder = QGroupBox("CAMERA VIEW")
 
@@ -146,7 +161,6 @@ class MainWindow(QMainWindow):
 
         side_layout.addWidget(QLabel("VISIONLAB CONTROL PANEL"))
 
-
         self.systemInfo_panel = QGroupBox("SYSTEM INFORMATION")
 
         system_layout = QFormLayout(self.systemInfo_panel)
@@ -155,23 +169,21 @@ class MainWindow(QMainWindow):
 
         self.cameraStatusLabel = QLabel("Stopped")
 
-        self.cameraResolutionLabel = QLabel("NA"
-        )
+        self.cameraResolutionLabel = QLabel("NA")
 
         self.cameraFPSLabel = QLabel("NA")
 
-        system_layout.addRow( "System:", self.systemOnlineOfflineLabel )
+        system_layout.addRow("System:", self.systemOnlineOfflineLabel)
 
-        system_layout.addRow( "Camera:", self.cameraStatusLabel )
+        system_layout.addRow("Camera:", self.cameraStatusLabel)
 
-        system_layout.addRow( "Resolution:", self.cameraResolutionLabel )
+        system_layout.addRow("Resolution:", self.cameraResolutionLabel)
 
-        system_layout.addRow( "FPS:", self.cameraFPSLabel )
+        system_layout.addRow("FPS:", self.cameraFPSLabel)
 
         side_layout.addWidget(self.systemInfo_panel)
 
-
-        self.visionMode_panel = QGroupBox( "VISION MODE" )
+        self.visionMode_panel = QGroupBox("VISION MODE")
 
         vision_layout = QVBoxLayout(self.visionMode_panel)
 
@@ -242,8 +254,6 @@ class MainWindow(QMainWindow):
 
         main_layout.addLayout(footer)
 
-   
-
     def create_separator(self):
 
         line = QFrame()
@@ -253,7 +263,6 @@ class MainWindow(QMainWindow):
         line.setFrameShadow(QFrame.Sunken)
 
         return line
-    
 
     def start_camera(self):
 
@@ -336,7 +345,6 @@ class MainWindow(QMainWindow):
 
         self.current_pixmap = None
 
-
     def updateFrame(self):
 
         if self.camera is None:
@@ -347,16 +355,11 @@ class MainWindow(QMainWindow):
         if not success:
             return
 
-        
-
         frame = cv2.flip(frame, 1)
-       
 
         frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
         mode = self.modeBox.currentText()
-
-        
 
         if mode == "Grayscale":
 
@@ -373,19 +376,18 @@ class MainWindow(QMainWindow):
             frame = cv2.cvtColor(edges, cv2.COLOR_GRAY2RGB)
 
         elif mode == "Object Detection":
+
             results = self.model(frame, conf=0.40, verbose=False)
+
             frame = results[0].plot()
 
-
         self.display_image(frame, mode)
-
-    
 
     def display_image(self, frame, mode):
 
         height, width, channels = frame.shape
 
-        bytes_per_line = channels * width       
+        bytes_per_line = channels * width
 
         current_time = time.perf_counter()
 
@@ -395,7 +397,10 @@ class MainWindow(QMainWindow):
 
         self.prev_time = current_time
 
-        self.smoothed_fps = (self.alpha * instant_fps + (1 - self.alpha) * self.smoothed_fps)
+        self.smoothed_fps = (
+            self.alpha * instant_fps +
+            (1 - self.alpha) * self.smoothed_fps
+        )
 
         image = QImage(
             frame.data,
@@ -408,8 +413,6 @@ class MainWindow(QMainWindow):
         self.current_pixmap = QPixmap.fromImage(image)
 
         self.show_camera_image()
-
-      
 
         resolution = f"{width} x {height}"
         fps = int(self.smoothed_fps)
@@ -428,9 +431,7 @@ class MainWindow(QMainWindow):
 
         self.fpsLabel.setText(f"FPS: {fps}")
 
-        self.currentModeLabel.setText( mode)
-
-    
+        self.currentModeLabel.setText(mode)
 
     def show_camera_image(self):
 
@@ -447,21 +448,15 @@ class MainWindow(QMainWindow):
 
         self.cameraLabel.setPixmap(scaled)
 
-    
-
     def change_mode(self, mode):
 
         self.currentModeLabel.setText(mode)
-
-
 
     def resizeEvent(self, event):
 
         super().resizeEvent(event)
 
         self.show_camera_image()
-
-
 
     def closeEvent(self, event):
 
@@ -474,22 +469,18 @@ class MainWindow(QMainWindow):
 
         self.camera_active = False
 
-        with open("visionlab_status.txt", "w") as file:
+        with open(STATUS_FILE, "w") as file:
             file.write("stopped")
 
         event.accept()
 
 
-
-
 app = QApplication(sys.argv)
-
-
 
 window = MainWindow()
 window.showMaximized()
 
-with open("visionlab_status.txt", "w") as file:
+with open(STATUS_FILE, "w") as file:
     file.write("started")
 
 sys.exit(app.exec())

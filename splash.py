@@ -12,7 +12,19 @@ from PySide6.QtWidgets import (
 )
 
 
-STATUS_FILE = "visionlab_status.txt"
+
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def resource_path(relative_path):
+    return os.path.join(BASE_DIR, relative_path)
+
+
+STATUS_FILE = resource_path("visionlab_status.txt")
+ICON_PATH = resource_path("assets/logo.ico")
 
 
 class SplashScreen(QWidget):
@@ -22,7 +34,7 @@ class SplashScreen(QWidget):
 
         self.setWindowTitle("VisionLab")
         self.setFixedSize(420, 230)
-        self.setWindowIcon(QIcon("assets/logo.ico"))
+        self.setWindowIcon(QIcon(ICON_PATH))
 
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
 
@@ -54,7 +66,6 @@ class SplashScreen(QWidget):
 
         layout.addStretch()
 
-
         title = QLabel("VisionLab")
         title.setFont(QFont("Segoe UI", 27, QFont.Bold))
 
@@ -67,7 +78,6 @@ class SplashScreen(QWidget):
         layout.addWidget(subtitle)
 
         layout.addSpacing(18)
-
 
         self.status_label = QLabel("Initializing application...")
 
@@ -82,8 +92,6 @@ class SplashScreen(QWidget):
         layout.addWidget(self.progress)
 
         layout.addStretch()
-
-       
 
         version = QLabel("VERSION 1.4.0")
         version.setFont(QFont("Consolas", 8))
@@ -123,7 +131,6 @@ if __name__ == "__main__":
     window = SplashScreen()
 
     window.show()
-
 
     screen = app.primaryScreen().availableGeometry()
 

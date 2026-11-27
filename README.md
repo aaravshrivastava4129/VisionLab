@@ -10,6 +10,7 @@ Version 1.0 establishes the project's first official release baseline. It includ
 
 
 **VisionLab has been re-versioned to v1.0, marking a fresh start for the project's official release history.**
+
 ---
 
 # Features
@@ -104,13 +105,9 @@ Make sure your camera is connected and available to the system. The first launch
 
 <img src="screenshots/EdgeMode.png" width="55%" alt="VisionLab edge detection mode">
 
----
+## Object Detection Mode
 
-# Demo
-
-The demo below is from an earlier development build. It may differ from the current v1.0 release.
-
-<video src="demo_videos/v1.3.0.mp4" width="55%" controls></video>
+<img src="screenshots/teddy-detect.png" width="55%" alt="VisionLab edge detection mode">
 
 ---
 
