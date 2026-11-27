@@ -2,50 +2,134 @@ import sys
 import os
 
 from PySide6.QtCore import QTimer, Qt
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QApplication, QWidget, QLabel
+from PySide6.QtGui import QFont, QIcon
+from PySide6.QtWidgets import (
+    QApplication,
+    QWidget,
+    QLabel,
+    QVBoxLayout,
+    QProgressBar
+)
 
 
 STATUS_FILE = "visionlab_status.txt"
-BACKGROUND = "assets/splash-bg.png"
 
 
 class SplashScreen(QWidget):
+
     def __init__(self):
         super().__init__()
 
-        self.setWindowFlags(
-            Qt.FramelessWindowHint
-        )
+        self.setWindowTitle("VisionLab")
+        self.setFixedSize(420, 230)
+        self.setWindowIcon(QIcon("assets/logo.ico"))
 
-        self.setFixedSize(700, 400)
+        self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
 
-        self.background = QLabel(self)
-        self.background.setGeometry(0, 0, 700, 400)
+        self.setStyleSheet("""
+            QWidget {
+                background-color: #FFFFFF;
+                color: #000;
+            }
 
-        pixmap = QPixmap(BACKGROUND)
-        self.background.setPixmap(pixmap.scaled(700, 400, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation))
+            QLabel {
+                color: #000;
+            }
 
-        self.background.lower()
+            QProgressBar {
+                background-color: #FFFFFF;
+                border: 1px solid #000;
+                height: 3px;
+                text-align: center;
+            }
 
-        self.checkTimer = QTimer()
-        self.checkTimer.timeout.connect(self.check_status)
-        self.checkTimer.start(100)
+            QProgressBar::chunk {
+                background-color: #000;
+            }
+        """)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(35, 30, 35, 25)
+        layout.setSpacing(12)
+
+        layout.addStretch()
+
+
+        title = QLabel("VisionLab")
+        title.setFont(QFont("Segoe UI", 27, QFont.Bold))
+
+        layout.addWidget(title)
+
+        subtitle = QLabel("COMPUTER VISION SYSTEMS")
+
+        subtitle.setFont(QFont("Consolas", 9))
+
+        layout.addWidget(subtitle)
+
+        layout.addSpacing(18)
+
+
+        self.status_label = QLabel("Initializing application...")
+
+        self.status_label.setFont(QFont("Consolas", 9))
+
+        layout.addWidget(self.status_label)
+
+        self.progress = QProgressBar()
+        self.progress.setRange(0, 0)
+        self.progress.setTextVisible(False)
+
+        layout.addWidget(self.progress)
+
+        layout.addStretch()
+
+       
+
+        version = QLabel("VERSION 1.4.0")
+        version.setFont(QFont("Consolas", 8))
+
+        version.setAlignment(Qt.AlignRight)
+
+        layout.addWidget(version)
+
+        self.check_timer = QTimer(self)
+        self.check_timer.timeout.connect(self.check_status)
+
+        self.check_timer.start(150)
 
     def check_status(self):
+
         if not os.path.exists(STATUS_FILE):
             return
 
-        with open(STATUS_FILE, "r") as file:
-            status = file.read().strip()
+        try:
+            with open(STATUS_FILE, "r") as file:
+                status = file.read().strip()
 
-        if status == "started":
-            self.close()
+            if status == "started":
+                self.close()
+
+            elif status == "stopped":
+                self.status_label.setText("Application stopped.")
+
+        except OSError:
+            pass
 
 
-app = QApplication(sys.argv)
+if __name__ == "__main__":
 
-window = SplashScreen()
-window.show()
+    app = QApplication(sys.argv)
 
-sys.exit(app.exec())
+    window = SplashScreen()
+
+    window.show()
+
+
+    screen = app.primaryScreen().availableGeometry()
+
+    window.move(
+        (screen.width() - window.width()) // 2,
+        (screen.height() - window.height()) // 2
+    )
+
+    sys.exit(app.exec())

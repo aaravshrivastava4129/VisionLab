@@ -1,133 +1,137 @@
-# <img src="assets/VisionLab - Banner.png">
-![Version](https://img.shields.io/badge/version-v1.3.0-blue)
-![Status](https://img.shields.io/badge/status-active%20development-orange)
+# <img src="assets/VisionLab - Banner.png" alt="VisionLab">
+
+![Version](https://img.shields.io/badge/Version-v1.0-blue)
+![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-VisionLab is a real-time computer vision experiment with the intention of exploring the possibility of new ways to interact with and control computer vision through a camera.
+VisionLab is a real-time computer vision application built to explore camera-based image processing and object detection.
 
-The current version features real-time camera processing with multiple vision modes while the future versions intend on implementing gesture-based controls for the computer vision system
+Version 1.0 establishes the project's first official release baseline. It includes a desktop interface, live camera processing, multiple vision modes, YOLO-based object detection, and a startup splash screen.
 
+
+**VisionLab has been re-versioned to v1.0, marking a fresh start for the project's official release history.**
 ---
 
-# New Update (v1.3.0)
+# Features
 
-- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">Object Detection</p> <p style="font-weight: bolder;"> &nbsp; Detects objects such as book, bottle, cellphone, teddy-bear, keyboard, cup, bowl etc.</p>
+## Real-time Camera Feed
 
-<img src="screenshots/book-detect.png" width="30%"> <img src="screenshots/keyboard-detect.png" width="30%"> <img src="screenshots/teddy-detect.png" width="30%">
+View a live, mirrored camera feed in the main interface. Start and stop camera processing using the control panel.
 
-- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">Splash Screen</p> <p style="font-weight: bolder;"> &nbsp; Shows splash screen on startup</p>
+## Object Detection
 
-<img src="screenshots/Splash-popup.png" width="30%">
+VisionLab uses a YOLO model to detect supported objects in the camera feed and display detection labels and bounding boxes.
+
+<img src="screenshots/book-detect.png" width="30%" alt="Book detection"> <img src="screenshots/keyboard-detect.png" width="30%" alt="Keyboard detection"> <img src="screenshots/teddy-detect.png" width="30%" alt="Teddy bear detection">
+
+## Vision Modes
+
+Choose between three image-processing modes:
+
+1. **Normal** — displays the camera feed with object detections.
+2. **Grayscale** — converts the processed camera image to grayscale.
+3. **Edges** — applies Canny edge detection to the processed image.
+
+## System Information
+
+The control panel displays system status, camera status, camera resolution, FPS, current vision mode, and processing status.
+
+## Startup Splash Screen
+
+A separate splash process appears while the main application and its AI model initialize.
+
+<img src="screenshots/Splash-popup.png" width="40%" alt="VisionLab splash screen">
 
 ---
 
 # Installation
 
-STEP 1: Clone the repository
+## Run from source
+
+**1. Clone the repository**
 
 ```bash
-
 git clone https://github.com/aaravshrivastava4129/VisionLab.git
-
 ```
 
-STEP 2: Go to the project folder
+**2. Open the project directory**
 
 ```bash
-
 cd VisionLab
-
 ```
 
-STEP 3: Install the required packages
+**3. Install dependencies**
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-STEP 4: Run the project
+**4. Run VisionLab**
 
 ```bash
-
-python main.py
-
+python VisionLab.py
 ```
 
-> **Note:** The application may take a few minutes to launch. Please be patient while it starts.
+Make sure your camera is connected and available to the system. The first launch may take longer while the required model and libraries initialize.
 
 ---
 
-# How To Use
+# How to Use
 
-Click **START SYSTEM** button to start camera.
-
-_*It may take a while to start camera._
-
-Change vision modes from side pannel.
-
-To close camera click **STOP SYSTEM** button.
-
-_*Make sure your camera is connected to your laptop or PC._
-
----
-
-# AI Uses
-
-AI is used in development of VisionLab only for learning, debugging.
-
-AI was used:
-- for generating image of sample GUI.
-- for understanding OpenCV, Qt layout and Pyside6 concepts.
-- for debugging and finding the solutions to solve errors.
-
----
-
-# Demo Video
-_*This project is in active development, so the videos provided in the README may vary from the actual product._
-
-<video src="demo_videos/v1.3.0.mp4" width="40%" controls></video>
+1. Launch VisionLab.
+2. Click **START SYSTEM** to begin camera processing.
+3. Select **Normal**, **Grayscale**, or **Edges** from the Vision Mode selector.
+4. View detection results and live system information in the interface.
+5. Click **STOP SYSTEM** to stop the camera.
 
 ---
 
 # Screenshots
-_*This project is in active development, so the screenshots provided in the README may vary from the actual product._
 
-<p style="font-size: 20px; font-weight: bolder;">Main Interface</p>
+## Main Interface
 
-<img src="screenshots/MainInterface.png" width="40%">
+<img src="screenshots/MainInterface.png" width="55%" alt="VisionLab main interface">
 
-<p style="font-size: 20px; font-weight: bolder;">Normal Vision Mode</p>
+## Normal Mode
 
-<img src="screenshots/NormalMode.png" width="40%">
+<img src="screenshots/NormalMode.png" width="55%" alt="VisionLab normal mode">
 
-<p style="font-size: 20px; font-weight: bolder;">Grayscale Vision Mode</p>
+## Grayscale Mode
 
-<img src="screenshots/GrayscaleMode.png" width="40%">
+<img src="screenshots/GrayscaleMode.png" width="55%" alt="VisionLab grayscale mode">
 
-<p style="font-size: 20px; font-weight: bolder;">Edge Detection Mode</p>
+## Edge Detection Mode
 
-<img src="screenshots/EdgeMode.png" width="40%">
+<img src="screenshots/EdgeMode.png" width="55%" alt="VisionLab edge detection mode">
 
 ---
 
-# Current Features
+# Demo
 
-- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">Real Time Camera Feed</p> A real time camera feed is displayed in its own dedicated visual interface. The camera is mirrored so that it can be used as a natural control input.
+The demo below is from an earlier development build. It may differ from the current v1.0 release.
 
-- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">Vision Modes</p> <p style="font-weight: bolder;"> &nbsp; There are 3 vision modes: <br> &nbsp; &nbsp; <a style="font-weight: bold;">1. Normal Mode - </a> <a style="font-weight: normal;">The camera view is displayed normally.</a> <br> &nbsp; &nbsp; <a style="font-weight: bold;">2. Grayscale Mode - </a> <a style="font-weight: normal;">The camera view is converted to grayscale.</a> <br> &nbsp; &nbsp; <a style="font-weight: bold;">3. Edge Mode - </a> <a style="font-weight: normal;">The camera view has its edges extracted.</a> </p> Vision modes can be change through dedicated mode selector in side panel.
+<video src="demo_videos/v1.3.0.mp4" width="55%" controls></video>
 
-- <p style="font-size: 20px; font-weight: bolder; margin-bottom: 0;">System Information</p> <p style="font-weight: bolder;"> &nbsp; Following system informations can be viewed: <br> &nbsp; &nbsp; <a style="font-weight: bold;">1. System status - </a> <a style="font-weight: normal;">View if the system is online/offline.</a> <br> &nbsp; &nbsp; <a style="font-weight: bold;">2. Camera status - </a> <a style="font-weight: normal;">View if the camera is online/offline.</a> <br> &nbsp; &nbsp; <a style="font-weight: bold;">3. Camera resolution - </a> <a style="font-weight: normal;"> View total number of pixels in single frame.</a> <br> &nbsp; &nbsp; <a style="font-weight: bold;">4. FPS counter - </a> <a style="font-weight: normal;"> View how many frames are rendering in a second.</a> <br> &nbsp; &nbsp; <a style="font-weight: bold;">5. Current Vision Mode - </a> <a style="font-weight: normal;"> View the current camera mode (e.g., Normal, Grayscale, or Edge).</a> </p>
+---
+
+# AI Use
+
+AI tools were used during development for learning, debugging, and understanding concepts related to OpenCV, PySide6, Qt layouts, and computer vision.
+
+They were also used to help generate a sample GUI image and investigate errors encountered during development.
 
 ---
 
 # Upcoming Features
 
-- <p style="font-size: 15px; font-weight: bolder; margin-bottom: 0;">Hand gestures to toggel vision modes.</p>
-- <p style="font-size: 15px; font-weight: bolder; margin-bottom: 0;">Face expression detection.</p>
-- <p style="font-size: 15px; font-weight: bolder; margin-bottom: 0;">Hand gestures to controll cursor.</p>
+- Hand gestures to switch vision modes.
+- Facial expression detection.
+- Hand gestures for cursor control.
 
-**Next Major Update: 🖐️ Four-Finger Gesture-Based Interaction**
+**Planned direction: 🖐️ Four-Finger Gesture-Based Interaction**
 
 ---
+
+# License
+
+VisionLab is released under the <a href="LICENSE">[MIT License]</a>
